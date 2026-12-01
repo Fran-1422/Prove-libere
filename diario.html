@@ -590,8 +590,13 @@ async function startCloud() {
   showApp();
 })();
 
+window.TDF_onRefresh = async () => {
+  if (user && cloud) { await pullCloud(); renderView(); }
+  await window.TDF_checkApp();
+};
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 <script src="install.js"></script>
+<script src="refresh.js"></script>
 </body>
 </html>

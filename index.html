@@ -686,7 +686,15 @@ $("sc-next").addEventListener("click", () => { state.scope = "next"; render(); }
 $("sc-past").addEventListener("click", () => { state.scope = "past"; render(); });
 $("vl").addEventListener("click", () => { state.view = "list"; render(); });
 $("vm").addEventListener("click", () => { state.view = "month"; render(); });
-$("refresh").addEventListener("click", () => load(true));
+async function refreshAll() {
+  await load(true);
+  const r = await window.TDF_checkApp();
+  const st = $("status");
+  if (r === "reloading") st.textContent = "Aggiorno l'app…";
+  else if (r === "same" && st.textContent === "Già aggiornato") st.textContent = "Già aggiornato (app e date)";
+}
+window.TDF_onRefresh = refreshAll;
+$("refresh").addEventListener("click", refreshAll);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(false); });
 route();
 load(false);
@@ -712,5 +720,6 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 <script src="install.js"></script>
+<script src="refresh.js"></script>
 </body>
 </html>
