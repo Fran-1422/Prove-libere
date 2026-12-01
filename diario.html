@@ -188,6 +188,7 @@ let catalog = { circuits: [], orgs: {} };
 const ui = { tab: "home" };
 const key = () => "tdf.diario." + (user ? user.uid : "guest");
 
+const mioItems = () => { const c = user ? readLocal("tdf.mio." + user.uid) : null; return Object.values((c && c.items) || {}); };
 function readLocal(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 const POS = { front: "Anteriore", rear: "Posteriore" };
 const COMP = { front: ["SC1", "SC2", "SC3"], rear: ["SCQ", "SCX", "SC0", "SC1", "SC2", "SC3"] };
@@ -222,15 +223,17 @@ function save() {
 }
 async function pushCloud() {
   try {
-    await cloud.setDoc(cloud.doc(cloud.db, "users", user.uid), { json: JSON.stringify(store), updatedAt: store.updatedAt });
+    await cloud.setDoc(cloud.doc(cloud.db, "users", user.uid), { json: JSON.stringify(store), updatedAt: store.updatedAt }, { merge: true });
     setSync("Sincronizzato");
   } catch (e) { setSync("Offline: salvato qui, si sincronizza dopo"); }
 }
 async function pullCloud() {
   try {
     const snap = await cloud.getDoc(cloud.doc(cloud.db, "users", user.uid));
-    if (snap.exists()) {
-      const remote = norm(JSON.parse(snap.data().json));
+    const sd = snap.exists() ? snap.data() : {};
+    if (sd.mio) { try { const loc = readLocal("tdf.mio." + user.uid) || { updatedAt: 0 }; if ((sd.mioUpdatedAt || 0) > (loc.updatedAt || 0)) localStorage.setItem("tdf.mio." + user.uid, JSON.stringify({ updatedAt: sd.mioUpdatedAt, items: JSON.parse(sd.mio) })); } catch (e) {} }
+    if (sd.json) {
+      const remote = norm(JSON.parse(sd.json || "{}"));
       if ((remote.updatedAt || 0) >= (store.updatedAt || 0)) { store = remote; try { localStorage.setItem(key(), JSON.stringify(store)); } catch (e) {} setSync("Sincronizzato"); }
       else { await pushCloud(); }
     } else {
@@ -310,7 +313,7 @@ function dayRow(d) {
 
 function viewDays() {
   const list = [...store.days].sort((a, b) => b.date.localeCompare(a.date));
-  const mio = Object.values(readLocal("tdf.mio.v1") || {}).filter((e) => e.end >= today()).length;
+  const mio = mioItems().filter((e) => e.end >= today()).length;
   return '<div class="head"><h2>Giornate</h2><div class="acts">' + (mio ? '<button class="ghost" data-a="import">Importa dal mio calendario</button>' : "") +
     '<button class="btn" data-a="new-day">＋ Nuova giornata</button></div></div>' +
     (list.length ? '<div class="list" style="margin-top:12px">' + list.map(dayRow).join("") + "</div>" : '<div class="empty" style="margin-top:12px">Nessuna giornata. Aggiungine una, oppure importa quelle che hai scelto nel calendario.</div>');
@@ -470,7 +473,7 @@ function partForm(p) {
 }
 
 function importFromCalendar() {
-  const picks = Object.values(readLocal("tdf.mio.v1") || {}).filter((e) => e.end >= today());
+  const picks = mioItems().filter((e) => e.end >= today());
   let n = 0;
   picks.forEach((e) => {
     for (let d = parse(e.start), i = 0; iso(d) <= e.end && i < 14; d.setDate(d.getDate() + 1), i++) {
@@ -557,6 +560,7 @@ async function startCloud() {
   $("logout").onclick = () => auth.signOut(au);
   auth.onAuthStateChanged(au, async (u) => {
     if (!u) { user = null; $("user").hidden = true; $("app").hidden = true; $("auth").hidden = false; store = norm(); return; }
+    if (new URLSearchParams(location.search).get("next") === "mio") { location.replace("index.html#mio"); return; }
     user = { uid: u.uid, email: u.email };
     $("who").textContent = shownName(u.email); $("user").hidden = false;
     showApp(); setSync("Sincronizzo…");

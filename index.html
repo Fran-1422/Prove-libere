@@ -90,6 +90,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .status { font-size: 0.85rem; color: var(--muted); }
 .status.err { color: var(--bad); }
 .banner { border: 1px solid var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; background: var(--surface); }
+.notice { border: 1px solid var(--accent); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.notice a { color: var(--accent); font-weight: 600; }
+.lock { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .empty { border: 1px dashed var(--line); border-radius: 8px; padding: 22px 16px; color: var(--muted); background: var(--surface); }
 .month { display: flex; flex-direction: column; gap: 8px; }
 .month > h2 { text-transform: capitalize; padding-bottom: 6px; border-bottom: 2px solid var(--fg); display: flex; justify-content: space-between; align-items: baseline; }
@@ -197,6 +200,11 @@ a { color: var(--accent); }
     <div><div class="label" id="fo-l">Organizzatore</div><div class="dd" id="fo" data-key="orgs"></div></div>
   </section>
 
+  <div class="seg" id="mioScope" role="group" aria-label="Periodo" hidden>
+    <button id="sc-next" type="button" aria-pressed="true">Prossime</button>
+    <button id="sc-past" type="button" aria-pressed="false">Storico</button>
+  </div>
+
   <div class="tools" id="mioTools" hidden>
     <button class="refresh" id="ics" type="button">Scarica nel calendario (.ics)</button>
     <button class="refresh" id="copy" type="button">Copia elenco</button>
@@ -223,6 +231,7 @@ a { color: var(--accent); }
   <p class="install" id="install"></p>
 </div>
 
+<script src="firebase-config.js"></script>
 <script>
 "use strict";
 const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
@@ -231,7 +240,7 @@ const KNOWN_ORGS = ["rf", "gully", "promo", "rosso", "cremona", "rehm", "speer",
 const STATO = { ok: "ok", vuoto: "nessuna data", da_controllare: "da controllare", errore: "errore" };
 
 let DATA = { events: [], circuits: [], orgs: {}, sources: [] };
-const state = { countries: new Set(), circuits: new Set(), orgs: new Set(), view: "list", ym: null, open: null, page: "all" };
+const state = { countries: new Set(), circuits: new Set(), orgs: new Set(), view: "list", ym: null, open: null, page: "all", scope: "next" };
 const NAZIONI = { IT: "Italia", ES: "Spagna", FR: "Francia", DE: "Germania", PT: "Portogallo", HR: "Croazia", CZ: "Rep. Ceca", NL: "Paesi Bassi", AT: "Austria", SI: "Slovenia", HU: "Ungheria", BE: "Belgio", GB: "Regno Unito", CH: "Svizzera", PL: "Polonia", SK: "Slovacchia" };
 const flag = (cc) => /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(...[...cc].map((ch) => 0x1F1A5 + ch.charCodeAt(0))) : "";
 const nationName = (cc) => NAZIONI[cc] || cc;
@@ -245,22 +254,74 @@ const orgName = (o) => DATA.orgs[o] || o;
 const circ = (id) => DATA.circuits.find((c) => c.id === id) || { id, name: id, country: "" };
 const evCountry = (e) => e.country || circ(e.circuit).country || "";
 
-// Le date scelte restano su questo dispositivo (localStorage). Si salva anche una copia
-// dell'evento, per non perderlo se il sito dell'organizzatore lo toglie.
-const MIO_KEY = "tdf.mio.v1";
-let mio = {};
-try { mio = JSON.parse(localStorage.getItem(MIO_KEY)) || {}; } catch (e) { mio = {}; }
-const saveMio = () => { try { localStorage.setItem(MIO_KEY, JSON.stringify(mio)); } catch (e) {} };
+// Il mio calendario e' riservato a chi ha un account: le date scelte (con una copia dell'evento, per non
+// perderlo se il sito dell'organizzatore lo toglie) restano anche dopo che sono passate, come storico,
+// e si sincronizzano con l'account su tutti i dispositivi.
+const CFG = window.TDF_FIREBASE && window.TDF_FIREBASE.apiKey ? window.TDF_FIREBASE : null;
+const LEGACY_KEY = "tdf.mio.v1";
+let mio = {}, mioAt = 0, mioTimer = null;
+const acc = { ready: !CFG, user: null, cloud: null, err: false };
+const mioKey = () => "tdf.mio." + acc.user.uid;
+function saveMio() {
+  if (!acc.user) return;
+  mioAt = Date.now();
+  try { localStorage.setItem(mioKey(), JSON.stringify({ updatedAt: mioAt, items: mio })); } catch (e) {}
+  clearTimeout(mioTimer); mioTimer = setTimeout(pushMio, 600);
+}
+async function pushMio() {
+  if (!acc.cloud || !acc.user) return;
+  try { await acc.cloud.setDoc(acc.cloud.doc(acc.cloud.db, "users", acc.user.uid), { mio: JSON.stringify(mio), mioUpdatedAt: mioAt }, { merge: true }); } catch (e) {}
+}
+async function pullMio() {
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(mioKey())); } catch (e) {}
+  local = local || { updatedAt: 0, items: {} };
+  let remote = null, online = true;
+  try {
+    const snap = await acc.cloud.getDoc(acc.cloud.doc(acc.cloud.db, "users", acc.user.uid));
+    if (snap.exists() && snap.data().mio) remote = { updatedAt: snap.data().mioUpdatedAt || 0, items: JSON.parse(snap.data().mio) };
+  } catch (e) { online = false; }
+  const pick = remote && remote.updatedAt > local.updatedAt ? remote : local;
+  mio = pick.items || {}; mioAt = pick.updatedAt || 0;
+  let legacy = null;
+  try { legacy = JSON.parse(localStorage.getItem(LEGACY_KEY)); } catch (e) {}
+  if (legacy && Object.keys(legacy).length) {          // scelte fatte prima degli account: passano al primo account che entra
+    Object.keys(legacy).forEach((k) => { if (!mio[k]) mio[k] = legacy[k]; });
+    try { localStorage.removeItem(LEGACY_KEY); } catch (e) {}
+    saveMio();
+  } else if (online && local.updatedAt > (remote ? remote.updatedAt : 0)) pushMio();
+}
+async function initAccount() {
+  if (!CFG) { acc.ready = true; return; }
+  try {
+    const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const [app, auth, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+    const fa = app.initializeApp(CFG), au = auth.getAuth(fa);
+    acc.cloud = { db: fs.getFirestore(fa), doc: fs.doc, getDoc: fs.getDoc, setDoc: fs.setDoc };
+    auth.onAuthStateChanged(au, async (u) => {
+      acc.user = u ? { uid: u.uid } : null; mio = {}; mioAt = 0;
+      if (u) await pullMio();
+      acc.ready = true; render();
+    });
+  } catch (e) { acc.err = true; acc.ready = true; render(); }
+}
 function mioList() {
   const oggi = iso(new Date());
-  return Object.values(mio).map((snap) => {
+  const all = Object.values(mio).map((snap) => {
     const live = DATA.events.find((e) => e.id === snap.id);
-    return live || Object.assign({}, snap, DATA.loaded ? { gone: true } : {});
-  }).filter((e) => e.end >= oggi).sort((a, b) => a.start.localeCompare(b.start));
+    return live || Object.assign({}, snap, DATA.loaded && snap.end >= oggi ? { gone: true } : {});
+  });
+  return state.scope === "past"
+    ? all.filter((e) => e.end < oggi).sort((a, b) => b.start.localeCompare(a.start))
+    : all.filter((e) => e.end >= oggi).sort((a, b) => a.start.localeCompare(b.start));
 }
 function toggleMio(id) {
+  if (!acc.user) {
+    $("banner").innerHTML = '<div class="notice">Per aggiungere date al tuo calendario serve un account: <a href="diario.html?next=mio">accedi o creane uno</a>.</div>';
+    return;
+  }
   const e = DATA.events.find((x) => x.id === id);
-  if (mio[id]) delete mio[id]; else if (e) mio[id] = e;
+  if (mio[id]) delete mio[id]; else if (e) mio[id] = Object.assign({}, e, { addedAt: Date.now() });
   saveMio(); render();
 }
 const overlaps = (list, e) => list.filter((o) => o.id !== e.id && o.start <= e.end && e.start <= o.end);
@@ -389,6 +450,7 @@ function dateBlock(e) {
 }
 
 function emptyMsg() {
+  if (state.page === "mio" && state.scope === "past") return '<div class="empty">Nessuna data nello storico: le date che scegli restano qui anche dopo che sono passate.</div>';
   if (state.page === "mio") return '<div class="empty">Non hai ancora scelto nessuna data. Vai su «Tutte le date» e tocca «Aggiungi» sulle date che ti interessano: qui comporrai il tuo calendario.</div>';
   const names = [...state.circuits].map((id) => circ(id).name);
   let m = "Nessuna data con questi filtri.";
@@ -474,16 +536,31 @@ function renderSources() {
   $("banner").innerHTML = bad.length ? '<div class="banner">Da controllare: ' + bad.map((s) => esc(s.name)).join(", ") + ". Le date di queste fonti potrebbero non essere aggiornate.</div>" : "";
 }
 
+function lockHtml() {
+  if (!acc.ready) return '<div class="empty">Controllo l\'accesso…</div>';
+  if (acc.err) return '<div class="empty">Non riesco a verificare l\'accesso. Controlla la connessione e ricarica la pagina.</div>';
+  if (!CFG) return '<div class="empty">Gli account non sono attivi su questo sito: il calendario personale non è disponibile.</div>';
+  return '<div class="panel lock"><h2>Il mio calendario è riservato</h2><div class="tip">Accedi o crea un account per scegliere le date, conservarne lo storico e ritrovarle su tutti i tuoi dispositivi.</div><a class="btn" href="diario.html?next=mio">Accedi o crea account</a></div>';
+}
 function render() {
   const isMio = state.page === "mio";
+  if (isMio && !acc.user) {
+    $("tab-all").setAttribute("aria-pressed", "false"); $("tab-mio").setAttribute("aria-pressed", "true");
+    $("filters").hidden = true; $("srcpanel").hidden = true; $("mioTools").hidden = true; $("mioScope").hidden = true;
+    $("count").textContent = ""; $("out").innerHTML = lockHtml();
+    return;
+  }
+  $("mioScope").hidden = !isMio;
+  $("sc-next").setAttribute("aria-pressed", String(state.scope !== "past"));
+  $("sc-past").setAttribute("aria-pressed", String(state.scope === "past"));
   const list = isMio ? mioList() : filtered();
   const nMio = Object.keys(mio).length;
   $("tab-all").setAttribute("aria-pressed", String(!isMio));
   $("tab-mio").setAttribute("aria-pressed", String(isMio));
   $("tab-mio").setAttribute("title", nMio ? nMio + (nMio === 1 ? " data scelta" : " date scelte") : "");
-  $("filters").hidden = isMio; $("srcpanel").hidden = isMio; $("mioTools").hidden = !isMio || !list.length;
+  $("filters").hidden = isMio; $("srcpanel").hidden = isMio; $("mioTools").hidden = !isMio || !list.length || state.scope === "past";
   if (isMio) renderTools(list); else renderFilters();
-  $("count").textContent = isMio ? list.length + (list.length === 1 ? " data scelta" : " date scelte")
+  $("count").textContent = isMio ? list.length + (state.scope === "past" ? (list.length === 1 ? " data nello storico" : " date nello storico") : (list.length === 1 ? " data scelta" : " date scelte"))
     : list.length + (list.length === 1 ? " data" : " date") + " mostrate su " + DATA.events.length;
   $("vl").setAttribute("aria-pressed", String(state.view === "list"));
   $("vm").setAttribute("aria-pressed", String(state.view === "month"));
@@ -567,8 +644,6 @@ async function load(manual) {
     const oggi = iso(new Date());
     DATA.events = DATA.events.filter((e) => e.end >= oggi); // le date passate spariscono subito, anche tra un aggiornamento e l'altro
     $("sub").textContent = "Date di Racing Factory, Gully Racing, Promo Racing, Rosso Corsa, Rehm, Speer Racing e dei circuiti. Controllate il " + fmtChecked(DATA.checked) + ".";
-    Object.keys(mio).forEach((k) => { if (mio[k].end < oggi) delete mio[k]; });
-    saveMio();
     updateBell();
     renderSources(); render();
     if (manual) st.textContent = before === DATA.checked && n0 === DATA.events.length ? "Già aggiornato" : "Aggiornato";
@@ -591,16 +666,19 @@ $("ics").addEventListener("click", exportIcs);
 $("copy").addEventListener("click", copyList);
 $("clear").addEventListener("click", () => {
   const b = $("clear");
-  if (b.dataset.sure) { mio = {}; saveMio(); delete b.dataset.sure; b.textContent = "Svuota"; render(); return; }
+  if (b.dataset.sure) { const oggi = iso(new Date()); Object.keys(mio).forEach((k) => { if (mio[k].end >= oggi) delete mio[k]; }); saveMio(); delete b.dataset.sure; b.textContent = "Svuota"; render(); return; }
   b.dataset.sure = "1"; b.textContent = "Tocca ancora per svuotare";
   setTimeout(() => { delete b.dataset.sure; b.textContent = "Svuota"; }, 3500);
 });
+$("sc-next").addEventListener("click", () => { state.scope = "next"; render(); });
+$("sc-past").addEventListener("click", () => { state.scope = "past"; render(); });
 $("vl").addEventListener("click", () => { state.view = "list"; render(); });
 $("vm").addEventListener("click", () => { state.view = "month"; render(); });
 $("refresh").addEventListener("click", () => load(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(false); });
 route();
 load(false);
+initAccount();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
