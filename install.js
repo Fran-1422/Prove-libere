@@ -5,7 +5,7 @@
   if (standalone) return;
   var css = document.createElement("style");
   css.textContent =
-    ".tdf-row{display:flex;justify-content:flex-end;margin:0 0 8px}.tdf-app{font:600 13px/1 system-ui,-apple-system,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid var(--line,#c9d1d9);background:var(--surface,#fff);color:var(--muted,#556473);cursor:pointer;display:inline-flex;gap:5px;align-items:center}" +
+    ".tdf-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.tdf-row h1{margin:0}.tdf-app{flex:none}.tdf-app{font:600 13px/1 system-ui,-apple-system,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid var(--line,#c9d1d9);background:var(--surface,#fff);color:var(--muted,#556473);cursor:pointer;display:inline-flex;gap:5px;align-items:center}" +
     ".tdf-app svg{width:15px;height:15px}" +
     ".tdf-help{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}" +
     ".tdf-help[hidden]{display:none}" +
@@ -15,7 +15,7 @@
   document.head.appendChild(css);
   var b = document.createElement("button");
   b.type = "button"; b.className = "tdf-app"; b.setAttribute("aria-label", "Aggiungi alla schermata Home");
-  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>App';
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>App';
   var h = document.createElement("div");
   h.className = "tdf-help"; h.hidden = true;
   h.innerHTML = '<div role="dialog" aria-modal="true"><h2>Aggiungi TrackDay Finder alla Home</h2><ol>' +
@@ -31,9 +31,12 @@
   });
   h.addEventListener("click", function (e) { if (e.target === h || e.target.tagName === "BUTTON") h.hidden = true; });
   function add() {
-    var top = document.querySelector("header.top"), row = document.createElement("div");
-    row.className = "tdf-row"; row.appendChild(b);
-    if (top && top.parentNode) top.parentNode.insertBefore(row, top); else document.body.insertBefore(row, document.body.firstChild);
+    var h1 = document.querySelector("header.top h1");
+    if (h1) {
+      var row = document.createElement("div");
+      row.className = "tdf-row";
+      h1.parentNode.insertBefore(row, h1); row.appendChild(h1); row.appendChild(b);
+    } else { b.style.cssText = "position:absolute;top:8px;right:8px"; document.body.appendChild(b); }
     document.body.appendChild(h);
   }
   if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
