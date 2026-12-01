@@ -262,6 +262,15 @@ const LEGACY_KEY = "tdf.mio.v1";
 let mio = {}, mioAt = 0, mioTimer = null;
 const acc = { ready: !CFG, user: null, cloud: null, err: false };
 const mioKey = () => "tdf.mio." + acc.user.uid;
+// Ricorda che l'accesso e' attivo: la pagina si apre subito "da loggato" e il servizio account conferma dopo.
+try {
+  const h = JSON.parse(localStorage.getItem("tdf.hint"));
+  if (h && h.uid) {
+    acc.user = { uid: h.uid }; acc.ready = true;
+    const c = JSON.parse(localStorage.getItem("tdf.mio." + h.uid));
+    if (c && c.items) { mio = c.items; mioAt = c.updatedAt || 0; }
+  }
+} catch (e) {}
 function saveMio() {
   if (!acc.user) return;
   mioAt = Date.now();
@@ -296,14 +305,17 @@ async function initAccount() {
   try {
     const base = "https://www.gstatic.com/firebasejs/10.12.2/";
     const [app, auth, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
-    const fa = app.initializeApp(CFG), au = auth.getAuth(fa);
+    const fa = app.initializeApp(CFG), au = auth.initializeAuth(fa, { persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence] });
     acc.cloud = { db: fs.getFirestore(fa), doc: fs.doc, getDoc: fs.getDoc, setDoc: fs.setDoc };
     auth.onAuthStateChanged(au, async (u) => {
-      acc.user = u ? { uid: u.uid } : null; mio = {}; mioAt = 0;
+      const same = u && acc.user && acc.user.uid === u.uid;
+      acc.user = u ? { uid: u.uid } : null;
+      if (!same) { mio = {}; mioAt = 0; }
+      try { if (u) localStorage.setItem("tdf.hint", JSON.stringify({ uid: u.uid, email: u.email })); else localStorage.removeItem("tdf.hint"); } catch (e) {}
       if (u) await pullMio();
       acc.ready = true; render();
     });
-  } catch (e) { acc.err = true; acc.ready = true; render(); }
+  } catch (e) { if (!acc.user) acc.err = true; acc.ready = true; render(); }
 }
 function mioList() {
   const oggi = iso(new Date());

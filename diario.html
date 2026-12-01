@@ -529,15 +529,25 @@ const AUTH_ERR = {
 };
 
 async function startCloud() {
-  $("auth").hidden = false;
-  $("authErr").textContent = "Collegamento al servizio account…";
+  const hint = (() => { try { const h = JSON.parse(localStorage.getItem("tdf.hint")); return h && h.uid ? h : null; } catch (e) { return null; } })();
+  if (hint) {   // accesso gia' fatto: mostro subito il diario, il servizio account conferma dopo
+    user = { uid: hint.uid, email: hint.email };
+    $("who").textContent = shownName(hint.email); $("user").hidden = false;
+    showApp(); setSync("Sincronizzo…");
+  } else {
+    $("auth").hidden = false;
+    $("authErr").textContent = "Collegamento al servizio account…";
+  }
   const base = "https://www.gstatic.com/firebasejs/10.12.2/";
   let app, auth, fs;
   try {
     [app, auth, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
-  } catch (e) { $("authErr").textContent = "Non riesco a contattare il servizio account. Controlla la connessione e ricarica."; return; }
+  } catch (e) {
+    if (hint) { setSync("Offline: mostro la copia salvata su questo dispositivo"); return; }
+    $("authErr").textContent = "Non riesco a contattare il servizio account. Controlla la connessione e ricarica."; return;
+  }
   const fa = app.initializeApp(CFG);
-  const au = auth.getAuth(fa);
+  const au = auth.initializeAuth(fa, { persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence] });
   cloud = { db: fs.getFirestore(fa), doc: fs.doc, getDoc: fs.getDoc, setDoc: fs.setDoc };
   $("authErr").textContent = "";
   let mode = "login";
@@ -559,11 +569,14 @@ async function startCloud() {
   };
   $("logout").onclick = () => auth.signOut(au);
   auth.onAuthStateChanged(au, async (u) => {
+    try { if (u) localStorage.setItem("tdf.hint", JSON.stringify({ uid: u.uid, email: u.email })); else localStorage.removeItem("tdf.hint"); } catch (e) {}
     if (!u) { user = null; $("user").hidden = true; $("app").hidden = true; $("auth").hidden = false; store = norm(); return; }
     if (new URLSearchParams(location.search).get("next") === "mio") { location.replace("index.html#mio"); return; }
+    const already = user && user.uid === u.uid;
     user = { uid: u.uid, email: u.email };
     $("who").textContent = shownName(u.email); $("user").hidden = false;
-    showApp(); setSync("Sincronizzo…");
+    if (!already) showApp();
+    setSync("Sincronizzo…");
     await pullCloud(); renderView();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && user) pullCloud().then(renderView); });
