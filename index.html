@@ -96,6 +96,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .user b { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
 .user .ghost { min-height: 32px; padding: 5px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
 .sync { font-family: var(--f-mono); font-size: 0.72rem; }
+.dcol { display: flex; align-items: center; gap: 8px; }
+.tl { display: inline-flex; flex-direction: column; gap: 3px; padding: 3px; border-radius: 7px; background: #0a0a0c; border: 1px solid var(--line); flex: none; }
+.tl i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #6b6b73; opacity: 0.25; }
+.tl.full i:nth-child(1) { background: #ef3344; opacity: 1; box-shadow: 0 0 6px #ef334488; }
+.tl.low i:nth-child(2) { background: #f2b01e; opacity: 1; box-shadow: 0 0 6px #f2b01e88; }
+.tl.ok i:nth-child(3) { background: #3ccf6a; opacity: 1; box-shadow: 0 0 6px #3ccf6a88; }
 .notice { border: 1px solid var(--accent); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
 .notice a { color: var(--accent); font-weight: 600; }
 .lock { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
@@ -103,7 +109,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .month { display: flex; flex-direction: column; gap: 8px; }
 .month > h2 { text-transform: capitalize; padding-bottom: 6px; border-bottom: 2px solid var(--fg); display: flex; justify-content: space-between; align-items: baseline; }
 .month > h2 span { font-family: var(--f-body); font-weight: 400; font-size: 0.85rem; color: var(--muted); }
-.row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.row { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
 .date { font-family: var(--f-mono); line-height: 1.2; }
 .date b { font-size: 1.15rem; display: block; font-weight: 500; }
 .date small { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -154,7 +160,7 @@ a { color: var(--accent); }
 .row.sel { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .book .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 560px) {
-  .row { grid-template-columns: 78px minmax(0, 1fr); }
+  .row { grid-template-columns: 112px minmax(0, 1fr); }
   .book { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
   .dow { padding: 6px 2px; font-size: 0.62rem; letter-spacing: 0.02em; text-align: center; }
   .cell { min-height: 64px; padding: 3px 2px; gap: 2px; }
@@ -490,6 +496,11 @@ function emptyMsg() {
   return '<div class="empty">' + esc(m) + "</div>";
 }
 
+const AV_TXT = { ok: "Posti disponibili", low: "Ultimi posti", full: "Esaurito" };
+function avLight(e) {
+  if (!AV_TXT[e.avail] || e.gone || e.end < iso(new Date())) return "";
+  return '<span class="tl ' + e.avail + '" role="img" aria-label="' + AV_TXT[e.avail] + '" title="' + AV_TXT[e.avail] + '"><i></i><i></i><i></i></span>';
+}
 function renderList(list) {
   if (!list.length) return emptyMsg();
   const isMio = state.page === "mio";
@@ -505,7 +516,7 @@ function renderList(list) {
       const pick = isMio
         ? '<button class="pick rm" type="button" data-toggle="' + esc(e.id) + '">Rimuovi</button>'
         : '<button class="pick" type="button" data-toggle="' + esc(e.id) + '" aria-pressed="' + (mio[e.id] ? "true" : "false") + '">' + (mio[e.id] ? "★ Nel mio calendario" : "☆ Aggiungi") + "</button>";
-      h += '<article class="row' + (!isMio && mio[e.id] ? " sel" : "") + '">' + dateBlock(e) +
+      h += '<article class="row' + (!isMio && mio[e.id] ? " sel" : "") + '"><div class="dcol">' + dateBlock(e) + avLight(e) + '</div>' +
         '<div class="what"><strong>' + esc(c.name) + (c.country ? "<i>" + esc(c.country) + "</i>" : "") + "</strong>" +
         '<div class="meta"><span class="org"><span class="dot" style="--c:' + orgColor(e.org) + '"></span>' + esc(orgName(e.org)) + "</span>" +
         (e.note ? "<span>" + esc(e.note) + "</span>" : "") +

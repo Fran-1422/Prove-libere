@@ -162,7 +162,7 @@ def money(s):
     return s
 
 
-def event(org, a, b, circuit, price="", note="", url="", uid=""):
+def event(org, a, b, circuit, price="", note="", url="", uid="", avail=""):
     cid, cname, country = circuit
     e = {
         "id": "%s-%s-%s%s" % (org, cid, a.isoformat(), "-" + uid if uid else ""),
@@ -178,7 +178,21 @@ def event(org, a, b, circuit, price="", note="", url="", uid=""):
     }
     if uid:
         e["uid"] = uid
+    if avail:
+        e["avail"] = avail
     return e
+
+
+def avail_from_text(t):
+    """Disponibilita' dal testo dell'organizzatore: ok (posti), low (ultimi posti), full (esaurito/lista d'attesa)."""
+    f = fold(t or "")
+    if re.search(r"esaurit|sold ?out|waiting ?list|lista d.?attesa|ausgebucht|non disponibil|completo", f):
+        return "full"
+    if re.search(r"ultimi|pochi|esaurimento|few|wenige|limited", f):
+        return "low"
+    if re.search(r"disponibil|available|verfugbar|prenota", f):
+        return "ok"
+    return ""
 
 
 class Page(HTMLParser):
@@ -297,7 +311,7 @@ def parse_rf(html, today):
             continue
         prices = re.findall(r"(\d[\d\.]*(?:,\d+)?)\s*€", seg)
         price = "%s € IVA incl." % money(prices[-1]) if prices else ""
-        out.append(event("rf", r[0], r[1], canon(slug), price, "", href))
+        out.append(event("rf", r[0], r[1], canon(slug), price, "", href, avail=avail_from_text(seg[-160:])))
     return out
 
 
@@ -340,11 +354,14 @@ def parse_promo(html, today):
         m = re.search(r"calendario/moto\.(\d+)/", a["href"])
         if not m:
             continue
+        st = re.match(r"^(Disponibile|Esaurito|Ultimi posti|Non disponibile)\s*", a["text"], flags=re.I)
         t = re.sub(r"^(Disponibile|Esaurito|Ultimi posti|Non disponibile)\s*", "", a["text"], flags=re.I)
         d = re.match(r"(\d{1,2})\s+([A-Za-zì]{3})\w*\s+(.*)", t)
         if not d or not month_num(d.group(2)):
             continue
-        g = groups.setdefault(m.group(1), {"days": [], "text": d.group(3), "href": a["href"].split("#")[0]})
+        g = groups.setdefault(m.group(1), {"days": [], "text": d.group(3), "href": a["href"].split("#")[0], "avail": ""})
+        if st and not g["avail"]:
+            g["avail"] = avail_from_text(st.group(1))
         g["days"].append((month_num(d.group(2)), int(d.group(1))))
     out = []
     for g in groups.values():
@@ -354,7 +371,7 @@ def parse_promo(html, today):
         dates = [d for d in dates if d]
         if not dates:
             continue
-        out.append(event("promo", min(dates), max(dates), canon(g["text"]), "", "", g["href"]))
+        out.append(event("promo", min(dates), max(dates), canon(g["text"]), "", "", g["href"], avail=g["avail"]))
     return out
 
 
@@ -362,6 +379,14 @@ def parse_rosso(html, today):
     url = "https://www.rossocorsaonline.com/prove"
     p = page(html, url)
     out, seen = [], set()
+    # semaforo della scheda: color1 verde, color2 giallo, color3 rosso (ordine dei filtri "disponibili / in esaurimento / esauriti")
+    lights = {}
+    cards = list(re.finditer(r'href="[^"]*/prove/detail/(\d+)"', html))
+    for i, m in enumerate(cards):
+        blk = html[m.end(): cards[i + 1].start() if i + 1 < len(cards) else len(html)]
+        c = re.search(r'color([123])\s+active-color', blk)
+        if c:
+            lights.setdefault(m.group(1), {"1": "ok", "2": "low", "3": "full"}[c.group(1)])
     tail = r"\|\s*(.+?)\s+(?:a partire da|da)\s+([\d\.,]+)\s*€"
     for a in p.anchors:
         if not re.search(r"/prove/detail/\d+", a["href"]) or a["href"] in seen:
@@ -384,7 +409,7 @@ def parse_rosso(html, today):
             continue
         r = make_range(d1, m1, d2, m2, today)
         if r:
-            out.append(event("rosso", r[0], r[1], canon(cname), "da %s €" % money(price), "", a["href"]))
+            out.append(event("rosso", r[0], r[1], canon(cname), "da %s €" % money(price), "", a["href"], avail=lights.get(re.search(r"/prove/detail/(\d+)", a["href"]).group(1), "")))
     return out
 
 
@@ -519,7 +544,9 @@ def parse_speer(html, today):
         price = ""
         if pr and re.fullmatch(r"\d+(?:\.\d{3})*\.\d{2}", pr.group(1)):
             price = "da %d €" % int(pr.group(1).rsplit(".", 1)[0].replace(".", ""))
-        out.append(event("speer", a, b, circ, price, "", base))
+        full = text[m.end(): hits[i + 1].start() if i + 1 < len(hits) else len(text)]
+        av = "full" if re.search(r"Waiting ?list", full, re.I) else "low" if re.search(r"Few places left", full, re.I) else "ok" if re.search(r"\bAvailable\b", full) else ""
+        out.append(event("speer", a, b, circ, price, "", base, avail=av))
     return out
 
 
@@ -558,6 +585,10 @@ def _merge(cur):
         if n:
             prices.append(int(n.group(1).replace(".", "")))
     base["price"] = "da %d €" % min(prices) if prices else ""
+    rank = {"ok": 0, "low": 1, "full": 2}
+    av = [x["avail"] for x in cur if x.get("avail")]
+    if av:
+        base["avail"] = min(av, key=lambda v: rank[v])
     return base
 
 

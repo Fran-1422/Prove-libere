@@ -278,6 +278,26 @@ class Parsers(unittest.TestCase):
         self.assertEqual(scrape.infer_year(11, 25, dt.date(2026, 11, 20)), 2026)
 
 
+class Disponibilita(unittest.TestCase):
+    def test_testi(self):
+        f = scrape.avail_from_text
+        self.assertEqual((f("Posti disponibili"), f("Few places left"), f("Waitinglist"), f("Esaurito"), f("Disponibile")), ("ok", "low", "full", "full", "ok"))
+        self.assertEqual(f("Nur wenige Tickets verfügbar"), "low")
+        self.assertEqual(f("altro testo"), "")
+
+    def test_rosso_semaforo(self):
+        html = ('<a href="/prove/detail/391"><h3>05-07 <small>FEBBRAIO</small> | <strong>VALENCIA</strong></h3>'
+                '<span>a partire da 399,00 €</span><div id="traffic-light"><span class="color1 "></span><span class="color2 active-color"></span><span class="color3 "></span></div></a>')
+        ev = scrape.parse_rosso(html, TODAY)
+        self.assertEqual(ev[0]["avail"], "low")
+
+    def test_unione_prende_la_migliore(self):
+        a = scrape.event("speer", dt.date(2027, 7, 3), dt.date(2027, 7, 3), scrape.canon("assen"), "", "", "", avail="full")
+        b = scrape.event("speer", dt.date(2027, 7, 3), dt.date(2027, 7, 4), scrape.canon("assen"), "", "", "", avail="low")
+        a["src"] = b["src"] = "speer"
+        self.assertEqual(scrape.merge_overlaps([a, b])[0]["avail"], "low")
+
+
 class Raccolta(unittest.TestCase):
     def test_scarta_prodotti_non_prove(self):
         ev = scrape.event("gully", dt.date(2027, 2, 26), dt.date(2027, 3, 13), scrape.canon("assicurazionesanitariaspagna"), "75 €", "", "https://www.gullyracing.it/prodotto?id=211")
