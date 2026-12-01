@@ -283,6 +283,7 @@
    "price": "da 535 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -322,6 +323,7 @@
    "price": "da 759 €",
    "note": "",
    "url": "https://www.rossocorsaonline.com/prove/detail/391",
+   "avail": "low",
    "src": "rosso"
   },
   {
@@ -335,6 +337,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.690/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -348,6 +351,7 @@
    "price": "1.100 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-siviglia-18-20-febbraio-2027/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -387,6 +391,7 @@
    "price": "da 759 €",
    "note": "",
    "url": "https://www.rossocorsaonline.com/prove/detail/393",
+   "avail": "ok",
    "src": "rosso"
   },
   {
@@ -400,6 +405,7 @@
    "price": "da 174 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -413,6 +419,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.691/prove-moto-",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -426,6 +433,7 @@
    "price": "189 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-cremona-22-marzo-2027/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -439,6 +447,7 @@
    "price": "da 226 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -452,6 +461,7 @@
    "price": "da 658 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -478,6 +488,7 @@
    "price": "219 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-cremona-29-marzo-2027/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -491,6 +502,7 @@
    "price": "da 223 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -504,6 +516,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.692/prove-moto-▻-special-price",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -517,6 +530,7 @@
    "price": "da 512 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -543,6 +557,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.707/prove-moto-▻-special-price",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -556,6 +571,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.708/prove-moto-turni-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -569,6 +585,7 @@
    "price": "da 271 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -595,6 +612,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.709/prove-moto-turni-sessione-finale-▻-special-price",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -621,6 +639,7 @@
    "price": "219 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-cremona-circuit-25-aprile-2027/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -647,6 +666,7 @@
    "price": "da 243 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -660,6 +680,7 @@
    "price": "da 533 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -673,6 +694,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.710/suzuki-tester-day-experience",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -686,6 +708,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.711/prove-moto-con-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -699,6 +722,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.712/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -712,6 +736,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.713/prove-moto-con-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -725,6 +750,7 @@
    "price": "da 349 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -738,6 +764,7 @@
    "price": "da 271 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -751,6 +778,7 @@
    "price": "249 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-misano-circuit-1-giugno-2027/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -764,6 +792,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.714/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -777,6 +806,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.715/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -790,6 +820,7 @@
    "price": "da 271 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -803,6 +834,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.716/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -816,6 +848,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.717/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -829,6 +862,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.718/prove-moto-",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -842,6 +876,7 @@
    "price": "da 679 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -855,6 +890,7 @@
    "price": "da 305 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "full",
    "src": "speer"
   },
   {
@@ -868,6 +904,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.706/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -881,6 +918,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.719/prove-moto-con-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -894,6 +932,7 @@
    "price": "da 228 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -907,6 +946,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.720/prove-moto-turni-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -920,6 +960,7 @@
    "price": "da 562 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -933,6 +974,7 @@
    "price": "da 242 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -946,6 +988,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.721/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -959,6 +1002,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.722/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -972,6 +1016,7 @@
    "price": "249 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-misano-circuit-29-agosto-2027-domencia/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -985,6 +1030,7 @@
    "price": "da 679 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -998,6 +1044,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.723/prove-moto-con-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -1011,6 +1058,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.724/prove-moto-con-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -1024,6 +1072,7 @@
    "price": "249 € IVA incl.",
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-misano-circuit-20-settembre-2027/",
+   "avail": "ok",
    "src": "rf"
   },
   {
@@ -1037,6 +1086,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.725/prove-moto-turni-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -1050,6 +1100,7 @@
    "price": "da 271 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -1063,6 +1114,7 @@
    "price": "da 658 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -1076,6 +1128,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.726/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -1089,6 +1142,7 @@
    "price": "da 264 €",
    "note": "",
    "url": "https://www.speer-racing.de/en/",
+   "avail": "ok",
    "src": "speer"
   },
   {
@@ -1102,6 +1156,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.729/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -1115,6 +1170,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.727/prove-moto",
+   "avail": "ok",
    "src": "promo"
   },
   {
@@ -1128,6 +1184,7 @@
    "price": "",
    "note": "",
    "url": "https://www.promoracing.it/it/calendario/moto.728/prove-moto-con-sessione-finale",
+   "avail": "ok",
    "src": "promo"
   },
   {
