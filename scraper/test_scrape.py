@@ -285,6 +285,15 @@ class Disponibilita(unittest.TestCase):
         self.assertEqual(f("Nur wenige Tickets verfügbar"), "low")
         self.assertEqual(f("altro testo"), "")
 
+    def test_gully_semaforo(self):
+        row = ('<div class="row riga_calendario" onclick="window.location.href=\'/prodotto?id=219\'"><span class="text-pre-day-sm">dal</span> <span class="text-day-sm">26</span> '
+               '<span class="text-month-sm">Febbraio</span> <span class="text-pre-day-sm">al</span> <span class="text-day-sm">28</span> <span class="text-month-sm">Febbraio</span>'
+               '<span class="circuit-name"> Valencia</span><img src="/common/assets/img/piste/valencia.png"><p>PREZZO INTERO 3 GIORNI:</p>'
+               '<div class="traffic-light"><div class="light "></div><div class="light yellow"></div><div class="light "></div></div><span class="text-price">759,00 €</span>'
+               '<a href="/prodotto?id=219" class="cart-btn"></a></div>')
+        ev = scrape.parse_gully("<html><body><h1>PROVE CRONOMETRATE IN PISTA 2027</h1>" + row + "</body></html>", TODAY)
+        self.assertEqual(ev[0]["avail"], "low")
+
     def test_rosso_semaforo(self):
         html = ('<a href="/prove/detail/391"><h3>05-07 <small>FEBBRAIO</small> | <strong>VALENCIA</strong></h3>'
                 '<span>a partire da 399,00 €</span><div id="traffic-light"><span class="color1 "></span><span class="color2 active-color"></span><span class="color3 "></span></div></a>')

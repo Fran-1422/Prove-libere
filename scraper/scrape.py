@@ -317,6 +317,19 @@ def parse_rf(html, today):
 
 def parse_gully(html, today):
     url = "https://www.gullyracing.it/calendario"
+    # semaforo per ogni prezzo ("light green|yellow|red"): per la data vale la disponibilita' migliore
+    rank = {"ok": 0, "low": 1, "full": 2}
+    lights = {}
+    rows = re.split(r'(?=class="row[^"]*riga_calendario)', html)
+    for blk in rows:
+        pid = re.search(r"/prodotto\?id=(\d+)", blk)
+        if not pid:
+            continue
+        for col in re.findall(r'class="light (green|yellow|red)"', blk):
+            v = {"green": "ok", "yellow": "low", "red": "full"}[col]
+            cur = lights.get(pid.group(1))
+            if cur is None or rank[v] < rank[cur]:
+                lights[pid.group(1)] = v
     text = page(html, url).text()
     ym = re.search(r"PROVE CRONOMETRATE IN PISTA\s+(20\d\d)", text)
     year = int(ym.group(1)) if ym else None
@@ -342,7 +355,8 @@ def parse_gully(html, today):
         if prices:
             lo, hi = min(prices), max(prices)
             price = "%d € promo, %d € intero" % (lo, hi) if hi > lo else "%d €" % lo
-        out.append(event("gully", r[0], r[1], circ, price, "", link.group(1) if link else url))
+        lid = re.search(r"id=(\d+)", link.group(1)) if link else None
+        out.append(event("gully", r[0], r[1], circ, price, "", link.group(1) if link else url, avail=lights.get(lid.group(1), "") if lid else ""))
     return out
 
 
