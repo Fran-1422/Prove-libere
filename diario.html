@@ -82,8 +82,12 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--lin
 th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .tw { overflow-x: auto; }
 .banner { border: 1px solid var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; background: var(--surface); }
-.user { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; }
-.sync { font-family: var(--f-mono); font-size: 0.75rem; }
+.user { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 6px 6px 12px; }
+.user .ul { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.user .ul svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.user b { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
+.user .ghost { min-height: 32px; padding: 5px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+.sync { font-family: var(--f-mono); font-size: 0.72rem; }
 .auth { max-width: 420px; margin: 24px auto; }
 .auth form { display: flex; flex-direction: column; gap: 12px; }
 label.f { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
@@ -105,14 +109,14 @@ dialog form { display: flex; flex-direction: column; gap: 12px; padding: 18px; }
 </head>
 <body>
 <div class="wrap">
+  <div class="user" id="user" hidden>
+    <span class="ul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b id="who"></b><span class="sync" id="sync"></span></span>
+    <button class="ghost small" id="logout" type="button">Esci</button>
+  </div>
   <header class="top">
     <div>
       <h1>Diario giornate</h1>
       <p class="sub">Giornate in pista, tempi, gomme e ricambi: quante giornate hanno gomme e pastiglie che hai montato.</p>
-    </div>
-    <div class="user" id="user" hidden>
-      <span id="who"></span><span class="sync" id="sync"></span>
-      <button class="ghost small" id="logout" type="button">Esci</button>
     </div>
   </header>
 

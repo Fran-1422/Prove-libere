@@ -90,6 +90,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .status { font-size: 0.85rem; color: var(--muted); }
 .status.err { color: var(--bad); }
 .banner { border: 1px solid var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; background: var(--surface); }
+.user { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 6px 6px 12px; }
+.user .ul { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.user .ul svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.user b { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
+.user .ghost { min-height: 32px; padding: 5px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+.sync { font-family: var(--f-mono); font-size: 0.72rem; }
 .notice { border: 1px solid var(--accent); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
 .notice a { color: var(--accent); font-weight: 600; }
 .lock { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
@@ -164,6 +170,10 @@ a { color: var(--accent); }
 </head>
 <body>
 <div class="wrap">
+  <div class="user" id="user" hidden>
+    <span class="ul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b id="who"></b><span class="sync" id="sync"></span></span>
+    <button class="ghost small" id="logout" type="button">Esci</button>
+  </div>
   <header class="top">
     <div>
       <h1>TrackDay Finder</h1>
@@ -260,28 +270,35 @@ const evCountry = (e) => e.country || circ(e.circuit).country || "";
 const CFG = window.TDF_FIREBASE && window.TDF_FIREBASE.apiKey ? window.TDF_FIREBASE : null;
 const LEGACY_KEY = "tdf.mio.v1";
 let mio = {}, mioAt = 0, mioTimer = null;
-const acc = { ready: !CFG, user: null, cloud: null, err: false };
+const acc = { ready: !CFG, user: null, cloud: null, err: false, signOut: null };
+const UNAME_DOMAIN = "@users.trackdayfinder.invalid";
+const setSync = (t) => { const el = $("sync"); if (el) el.textContent = t; };
+function renderUser() {
+  $("user").hidden = !acc.user;
+  if (acc.user) $("who").textContent = String(acc.user.email || "Account").replace(UNAME_DOMAIN, "");
+}
 const mioKey = () => "tdf.mio." + acc.user.uid;
 // Ricorda che l'accesso e' attivo: la pagina si apre subito "da loggato" e il servizio account conferma dopo.
 try {
   const h = JSON.parse(localStorage.getItem("tdf.hint"));
   if (h && h.uid) {
-    acc.user = { uid: h.uid }; acc.ready = true;
+    acc.user = { uid: h.uid, email: h.email }; acc.ready = true;
     const c = JSON.parse(localStorage.getItem("tdf.mio." + h.uid));
     if (c && c.items) { mio = c.items; mioAt = c.updatedAt || 0; }
   }
 } catch (e) {}
 function saveMio() {
   if (!acc.user) return;
-  mioAt = Date.now();
+  mioAt = Date.now(); setSync("Sincronizzo…");
   try { localStorage.setItem(mioKey(), JSON.stringify({ updatedAt: mioAt, items: mio })); } catch (e) {}
   clearTimeout(mioTimer); mioTimer = setTimeout(pushMio, 600);
 }
 async function pushMio() {
   if (!acc.cloud || !acc.user) return;
-  try { await acc.cloud.setDoc(acc.cloud.doc(acc.cloud.db, "users", acc.user.uid), { mio: JSON.stringify(mio), mioUpdatedAt: mioAt }, { merge: true }); } catch (e) {}
+  try { await acc.cloud.setDoc(acc.cloud.doc(acc.cloud.db, "users", acc.user.uid), { mio: JSON.stringify(mio), mioUpdatedAt: mioAt }, { merge: true }); setSync("Sincronizzato"); } catch (e) { setSync("Offline: salvato qui, si sincronizza dopo"); }
 }
 async function pullMio() {
+  setSync("Sincronizzo…");
   let local = null;
   try { local = JSON.parse(localStorage.getItem(mioKey())); } catch (e) {}
   local = local || { updatedAt: 0, items: {} };
@@ -289,7 +306,8 @@ async function pullMio() {
   try {
     const snap = await acc.cloud.getDoc(acc.cloud.doc(acc.cloud.db, "users", acc.user.uid));
     if (snap.exists() && snap.data().mio) remote = { updatedAt: snap.data().mioUpdatedAt || 0, items: JSON.parse(snap.data().mio) };
-  } catch (e) { online = false; }
+    setSync("Sincronizzato");
+  } catch (e) { online = false; setSync("Offline: mostro la copia salvata su questo dispositivo"); }
   const pick = remote && remote.updatedAt > local.updatedAt ? remote : local;
   mio = pick.items || {}; mioAt = pick.updatedAt || 0;
   let legacy = null;
@@ -306,16 +324,17 @@ async function initAccount() {
     const base = "https://www.gstatic.com/firebasejs/10.12.2/";
     const [app, auth, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
     const fa = app.initializeApp(CFG), au = auth.initializeAuth(fa, { persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence] });
+    acc.signOut = () => auth.signOut(au);
     acc.cloud = { db: fs.getFirestore(fa), doc: fs.doc, getDoc: fs.getDoc, setDoc: fs.setDoc };
     auth.onAuthStateChanged(au, async (u) => {
       const same = u && acc.user && acc.user.uid === u.uid;
-      acc.user = u ? { uid: u.uid } : null;
+      acc.user = u ? { uid: u.uid, email: u.email } : null;
       if (!same) { mio = {}; mioAt = 0; }
       try { if (u) localStorage.setItem("tdf.hint", JSON.stringify({ uid: u.uid, email: u.email })); else localStorage.removeItem("tdf.hint"); } catch (e) {}
       if (u) await pullMio();
       acc.ready = true; render();
     });
-  } catch (e) { if (!acc.user) acc.err = true; acc.ready = true; render(); }
+  } catch (e) { if (!acc.user) acc.err = true; else setSync("Offline: mostro la copia salvata su questo dispositivo"); acc.ready = true; render(); }
 }
 function mioList() {
   const oggi = iso(new Date());
@@ -555,6 +574,7 @@ function lockHtml() {
   return '<div class="panel lock"><h2>Il mio calendario è riservato</h2><div class="tip">Accedi o crea un account per scegliere le date, conservarne lo storico e ritrovarle su tutti i tuoi dispositivi.</div><a class="btn" href="diario.html?next=mio">Accedi o crea account</a></div>';
 }
 function render() {
+  renderUser();
   const isMio = state.page === "mio";
   if (isMio && !acc.user) {
     $("tab-all").setAttribute("aria-pressed", "false"); $("tab-mio").setAttribute("aria-pressed", "true");
@@ -681,6 +701,10 @@ $("clear").addEventListener("click", () => {
   if (b.dataset.sure) { const oggi = iso(new Date()); Object.keys(mio).forEach((k) => { if (mio[k].end >= oggi) delete mio[k]; }); saveMio(); delete b.dataset.sure; b.textContent = "Svuota"; render(); return; }
   b.dataset.sure = "1"; b.textContent = "Tocca ancora per svuotare";
   setTimeout(() => { delete b.dataset.sure; b.textContent = "Svuota"; }, 3500);
+});
+$("logout").addEventListener("click", async () => {
+  if (!acc.signOut) { setSync("Serve la connessione per uscire"); return; }
+  try { await acc.signOut(); } catch (e) { setSync("Uscita non riuscita: riprova"); }
 });
 $("sc-next").addEventListener("click", () => { state.scope = "next"; render(); });
 $("sc-past").addEventListener("click", () => { state.scope = "past"; render(); });
