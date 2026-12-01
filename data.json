@@ -159,9 +159,9 @@
    "id": "speer",
    "name": "Speer Racing (sito ufficiale)",
    "url": "https://www.speer-racing.de/en/",
-   "status": "errore",
-   "count": 21,
-   "message": "Sito non letto (URLError: <urlopen error timed out>). Tengo le date precedenti.",
+   "status": "ok",
+   "count": 54,
+   "message": "",
    "checked": "2026-12-01"
   },
   {
@@ -684,20 +684,6 @@
    "url": "https://www.speer-racing.de/en/",
    "avail": "ok",
    "src": "speer"
-  },
-  {
-   "id": "speer-mugello-2027-05-07-95910",
-   "start": "2027-05-07",
-   "end": "2027-05-09",
-   "circuit": "mugello",
-   "circuit_name": "Mugello",
-   "country": "IT",
-   "org": "speer",
-   "price": "",
-   "note": "",
-   "url": "https://www.racing4fun.de/event/95910/",
-   "uid": "95910",
-   "src": "speer4f"
   },
   {
    "id": "promo-cremona-2027-05-08",
