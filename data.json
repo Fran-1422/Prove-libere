@@ -159,9 +159,9 @@
    "id": "speer",
    "name": "Speer Racing (sito ufficiale)",
    "url": "https://www.speer-racing.de/en/",
-   "status": "ok",
-   "count": 54,
-   "message": "",
+   "status": "errore",
+   "count": 21,
+   "message": "Sito non letto (URLError: <urlopen error timed out>). Tengo le date precedenti.",
    "checked": "2026-12-01"
   },
   {
@@ -378,6 +378,7 @@
    "price": "759 € promo, 779 € intero",
    "note": "",
    "url": "https://www.gullyracing.it/prodotto?id=219",
+   "avail": "ok",
    "src": "gully"
   },
   {
@@ -626,6 +627,7 @@
    "price": "919 € promo, 959 € intero",
    "note": "",
    "url": "https://www.gullyracing.it/prodotto?id=223",
+   "avail": "ok",
    "src": "gully"
   },
   {
@@ -682,6 +684,20 @@
    "url": "https://www.speer-racing.de/en/",
    "avail": "ok",
    "src": "speer"
+  },
+  {
+   "id": "speer-mugello-2027-05-07-95910",
+   "start": "2027-05-07",
+   "end": "2027-05-09",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "speer",
+   "price": "",
+   "note": "",
+   "url": "https://www.racing4fun.de/event/95910/",
+   "uid": "95910",
+   "src": "speer4f"
   },
   {
    "id": "promo-cremona-2027-05-08",
@@ -1198,6 +1214,7 @@
    "price": "719 € promo, 759 € intero",
    "note": "",
    "url": "https://www.gullyracing.it/prodotto?id=221",
+   "avail": "ok",
    "src": "gully"
   }
  ]
