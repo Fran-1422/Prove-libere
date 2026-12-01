@@ -1,8 +1,8 @@
 // Service worker: l'app funziona anche senza rete. Pagina e date si cercano sempre prima
 // in rete (cosi' gli aggiornamenti arrivano subito) e, se manca la connessione, si usa
 // l'ultima copia salvata.
-const CACHE = "prove-libere-v13";
-const SHELL = ["./", "index.html", "diario.html", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "prove-libere-v14";
+const SHELL = ["./", "index.html", "diario.html", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "install.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
