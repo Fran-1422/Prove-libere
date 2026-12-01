@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 import sys
 import unicodedata
 from html.parser import HTMLParser
@@ -750,12 +751,21 @@ PRIORITY = ["rf", "gully", "promo", "rosso", "rehm", "speer", "rehm4f", "speer4f
 
 # ---------------------------------------------------------------- raccolta
 
-def fetch(url):
-    req = Request(url, headers={"User-Agent": UA, "Accept-Language": "it,en;q=0.8"})
-    with urlopen(req, timeout=40) as r:
-        raw = r.read()
-        ctype = r.headers.get_content_charset() or "utf-8"
-    return raw.decode(ctype, errors="replace")
+def fetch(url, attempts=3):
+    """Scarica la pagina; i siti lenti o pesanti (es. speer-racing.de, 2,5 MB) hanno piu' tentativi."""
+    last = None
+    for i in range(attempts):
+        try:
+            req = Request(url, headers={"User-Agent": UA, "Accept-Language": "it,en;q=0.8"})
+            with urlopen(req, timeout=90) as r:
+                raw = r.read()
+                ctype = r.headers.get_content_charset() or "utf-8"
+            return raw.decode(ctype, errors="replace")
+        except Exception as ex:  # rete lenta, timeout, errore temporaneo del sito
+            last = ex
+            if i + 1 < attempts:
+                time.sleep(3 * (i + 1))
+    raise last
 
 
 def load_previous():
