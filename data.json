@@ -133,7 +133,7 @@
    "name": "Promo Racing",
    "url": "https://www.promoracing.it/it/calendario/moto",
    "status": "ok",
-   "count": 2,
+   "count": 27,
    "message": "",
    "checked": "2026-12-01"
   },
@@ -178,7 +178,7 @@
    "name": "Speer Racing (via Racing4Fun)",
    "url": "https://www.racing4fun.de/veranstalter/speer-racing-gmbh/",
    "status": "ok",
-   "count": 34,
+   "count": 38,
    "message": "",
    "checked": "2026-12-01"
   },
@@ -494,6 +494,19 @@
    "src": "speer"
   },
   {
+   "id": "promo-mugello-2027-03-29",
+   "start": "2027-03-29",
+   "end": "2027-03-29",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.692/prove-moto<br><span-style=displayinline-blockmargin-top4pxbackground-colorff6600colorfffffffont-weight700padding3px-8pxborder-radius3px>special-price<-span>",
+   "src": "promo"
+  },
+  {
    "id": "speer-aragon-2027-03-30",
    "start": "2027-03-30",
    "end": "2027-04-01",
@@ -520,6 +533,32 @@
    "src": "rehm"
   },
   {
+   "id": "promo-mugello-2027-04-09",
+   "start": "2027-04-09",
+   "end": "2027-04-10",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.707/prove-moto<br><span-style=displayinline-blockmargin-top4pxbackground-colorff6600colorfffffffont-weight700padding3px-8pxborder-radius3px>special-price<-span>",
+   "src": "promo"
+  },
+  {
+   "id": "promo-cremona-2027-04-16",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.708/prove-moto<br><span-style=font-weight400text-transformnone>turni-sessione-finale<-span>",
+   "src": "promo"
+  },
+  {
    "id": "speer-hockenheim-2027-04-17",
    "start": "2027-04-17",
    "end": "2027-04-18",
@@ -544,6 +583,19 @@
    "note": "",
    "url": "https://www.rehmracedays.com/it/rehm-race-calendario/",
    "src": "rehm"
+  },
+  {
+   "id": "promo-mugello-2027-04-23",
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.709/prove-moto<br><span-style=font-weight400text-transformnone>turni-sessione-finale<-span><br><span-style=displayinline-blockmargin-top4pxbackground-colorff6600colorfffffffont-weight700padding3pxborder-radius3px>special-price<-span>",
+   "src": "promo"
   },
   {
    "id": "gully-barcellona-2027-04-24",
@@ -611,6 +663,58 @@
    "src": "speer"
   },
   {
+   "id": "promo-cremona-2027-05-08",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.710/suzuki-tester-day-experience",
+   "src": "promo"
+  },
+  {
+   "id": "promo-cremona-2027-05-09",
+   "start": "2027-05-09",
+   "end": "2027-05-09",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.711/prove-moto<br><span-style=font-weight400text-transformnone>-con-sessione-finale<-span>",
+   "src": "promo"
+  },
+  {
+   "id": "promo-mugello-2027-05-15",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.712/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-misano-2027-05-17",
+   "start": "2027-05-17",
+   "end": "2027-05-17",
+   "circuit": "misano",
+   "circuit_name": "Misano",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.713/prove-moto<br><span-style=font-weight400text-transformnone>-con-sessione-finale<-span>",
+   "src": "promo"
+  },
+  {
    "id": "speer-rijeka-2027-05-17",
    "start": "2027-05-17",
    "end": "2027-05-20",
@@ -650,6 +754,32 @@
    "src": "rf"
   },
   {
+   "id": "promo-mugello-2027-06-02",
+   "start": "2027-06-02",
+   "end": "2027-06-02",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.714/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-misano-2027-06-07",
+   "start": "2027-06-07",
+   "end": "2027-06-07",
+   "circuit": "misano",
+   "circuit_name": "Misano",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.715/prove-moto",
+   "src": "promo"
+  },
+  {
    "id": "speer-hockenheim-2027-06-13",
    "start": "2027-06-13",
    "end": "2027-06-14",
@@ -661,6 +791,45 @@
    "note": "",
    "url": "https://www.speer-racing.de/en/",
    "src": "speer"
+  },
+  {
+   "id": "promo-mugello-2027-06-13",
+   "start": "2027-06-13",
+   "end": "2027-06-14",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.716/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-mugello-2027-06-18",
+   "start": "2027-06-18",
+   "end": "2027-06-20",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.717/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-cremona-2027-06-21",
+   "start": "2027-06-21",
+   "end": "2027-06-21",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.718/prove-moto-",
+   "src": "promo"
   },
   {
    "id": "speer-mugello-2027-07-02",
@@ -689,6 +858,32 @@
    "src": "speer"
   },
   {
+   "id": "promo-mugello-2027-07-16",
+   "start": "2027-07-16",
+   "end": "2027-07-18",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.706/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-cremona-2027-07-17",
+   "start": "2027-07-17",
+   "end": "2027-07-18",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.719/prove-moto<br><span-style=font-weight400text-transformnone>con-sessione-finale<-span>",
+   "src": "promo"
+  },
+  {
    "id": "speer-anneau-du-rhin-2027-07-22",
    "start": "2027-07-22",
    "end": "2027-07-24",
@@ -700,6 +895,19 @@
    "note": "",
    "url": "https://www.speer-racing.de/en/",
    "src": "speer"
+  },
+  {
+   "id": "promo-misano-2027-07-26",
+   "start": "2027-07-26",
+   "end": "2027-07-27",
+   "circuit": "misano",
+   "circuit_name": "Misano",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.720/prove-moto<br><span-style=font-weight400text-transformnone>turni-sessione-finale<-span>",
+   "src": "promo"
   },
   {
    "id": "speer-brno-2027-07-30",
@@ -728,6 +936,32 @@
    "src": "speer"
   },
   {
+   "id": "promo-mugello-2027-08-20",
+   "start": "2027-08-20",
+   "end": "2027-08-22",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.721/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-mugello-2027-08-28",
+   "start": "2027-08-28",
+   "end": "2027-08-29",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.722/prove-moto",
+   "src": "promo"
+  },
+  {
    "id": "rf-misano-2027-08-29",
    "start": "2027-08-29",
    "end": "2027-08-29",
@@ -754,6 +988,32 @@
    "src": "speer"
   },
   {
+   "id": "promo-mugello-2027-09-14",
+   "start": "2027-09-14",
+   "end": "2027-09-14",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.723/prove-moto-con-sessione-finale",
+   "src": "promo"
+  },
+  {
+   "id": "promo-cremona-2027-09-19",
+   "start": "2027-09-19",
+   "end": "2027-09-19",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.724/prove-moto<br><span-style=background-coloreaeaeacolor555555font-weight600padding2px-6pxborder-radius3px>da-confermare<-span>",
+   "src": "promo"
+  },
+  {
    "id": "rf-misano-2027-09-20",
    "start": "2027-09-20",
    "end": "2027-09-20",
@@ -765,6 +1025,19 @@
    "note": "",
    "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-misano-circuit-20-settembre-2027/",
    "src": "rf"
+  },
+  {
+   "id": "promo-mugello-2027-09-26",
+   "start": "2027-09-26",
+   "end": "2027-09-28",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.725/prove-moto<br><span-style=font-weight400text-transformnone>turni-sessione-finale<-span>",
+   "src": "promo"
   },
   {
    "id": "speer-hockenheim-2027-09-27",
@@ -793,6 +1066,19 @@
    "src": "speer"
   },
   {
+   "id": "promo-misano-2027-10-02",
+   "start": "2027-10-02",
+   "end": "2027-10-02",
+   "circuit": "misano",
+   "circuit_name": "Misano",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.726/prove-moto",
+   "src": "promo"
+  },
+  {
    "id": "speer-anneau-du-rhin-2027-10-03",
    "start": "2027-10-03",
    "end": "2027-10-03",
@@ -804,6 +1090,45 @@
    "note": "",
    "url": "https://www.speer-racing.de/en/",
    "src": "speer"
+  },
+  {
+   "id": "promo-mugello-2027-10-08",
+   "start": "2027-10-08",
+   "end": "2027-10-10",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.729/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-misano-2027-10-17",
+   "start": "2027-10-17",
+   "end": "2027-10-17",
+   "circuit": "misano",
+   "circuit_name": "Misano",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.727/prove-moto",
+   "src": "promo"
+  },
+  {
+   "id": "promo-mugello-2027-10-18",
+   "start": "2027-10-18",
+   "end": "2027-10-18",
+   "circuit": "mugello",
+   "circuit_name": "Mugello",
+   "country": "IT",
+   "org": "promo",
+   "price": "",
+   "note": "",
+   "url": "https://www.promoracing.it/it/calendario/moto.728/prove-moto<br><span-style=font-weight400text-transformnone>-con-sessione-finale<-span>",
+   "src": "promo"
   },
   {
    "id": "gully-jerez-2027-11-05",
