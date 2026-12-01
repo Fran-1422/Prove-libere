@@ -17,15 +17,19 @@
   b.type = "button"; b.className = "tdf-app"; b.setAttribute("aria-label", "Aggiungi alla schermata Home");
   b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>App';
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ua = navigator.userAgent, safari = ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|Line\/|Telegram|GSA\//.test(ua);
+  var siteUrl = location.origin + location.pathname.replace(/[^/]*$/, "");
   var h = document.createElement("div");
   h.className = "tdf-help"; h.hidden = true;
   function steps() {
-    var list = ios
-      ? "<li>Tocca <b>Apri Condividi</b> qui sotto (oppure il tasto Condividi di Safari).</li><li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>.</li>"
+    var list = ios && !safari
+      ? "<li>Questo non è Safari: su iPhone la voce «Aggiungi alla schermata Home» funziona bene solo da <b>Safari</b>.</li><li>Tocca <b>Copia indirizzo</b>, apri <b>Safari</b> e incollalo.</li><li>Poi tocca Condividi e scegli <b>Aggiungi alla schermata Home</b>.</li>"
+      : ios
+      ? "<li>Tocca <b>Apri Condividi</b> qui sotto (oppure il tasto Condividi di Safari).</li><li>Scorri <b>in fondo</b> all'elenco: se non la trovi tocca <b>Altro</b> (…) o <b>Modifica azioni</b>, poi scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>.</li>"
       : "<li>Tocca il menu <b>⋮</b> del browser.</li><li>Scegli <b>Installa app</b> (o <b>Aggiungi a schermata Home</b>).</li><li>Conferma con <b>Installa</b>.</li>";
     h.innerHTML = '<div role="dialog" aria-modal="true"><h2>Aggiungi TrackDay Finder alla Home</h2>' +
       (ios ? "<p style=\"margin:0 0 8px\">Su iPhone Apple non permette l'installazione con un solo tocco: bastano due passaggi.</p>" : "") +
-      "<ol>" + list + "</ol>" + (ios && navigator.share ? '<button type="button" data-share style="margin-bottom:8px">Apri Condividi</button>' : "") + '<button type="button" data-close style="background:transparent;color:inherit;border:1px solid var(--line,#c9d1d9)">Chiudi</button></div>';
+      "<ol>" + list + "</ol>" + (ios && !safari ? '<button type="button" data-copy style="margin-bottom:8px">Copia indirizzo</button>' : ios && navigator.share ? '<button type="button" data-share style="margin-bottom:8px">Apri Condividi</button>' : "") + '<button type="button" data-close style="background:transparent;color:inherit;border:1px solid var(--line,#c9d1d9)">Chiudi</button></div>';
   }
   var deferred = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
@@ -36,7 +40,8 @@
   });
   h.addEventListener("click", function (e) {
     if (e.target === h || e.target.hasAttribute("data-close")) h.hidden = true;
-    else if (e.target.hasAttribute("data-share")) { try { navigator.share({ title: "TrackDay Finder", url: location.origin + location.pathname.replace(/[^/]*$/, "") }).catch(function () {}); } catch (x) {} }
+    else if (e.target.hasAttribute("data-copy")) { var t = e.target; try { navigator.clipboard.writeText(siteUrl).then(function () { t.textContent = "Copiato ✓"; }, function () { t.textContent = siteUrl; }); } catch (x) { t.textContent = siteUrl; } }
+    else if (e.target.hasAttribute("data-share")) { try { navigator.share({ title: "TrackDay Finder", url: siteUrl }).catch(function () {}); } catch (x) {} }
   });
   function add() {
     var h1 = document.querySelector("header.top h1");
