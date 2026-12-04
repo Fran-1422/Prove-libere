@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "orgs": {
   "rf": "Racing Factory",
   "gully": "Gully Racing",
@@ -115,9 +115,9 @@
    "name": "Racing Factory",
    "url": "https://www.racingfactory.it/",
    "status": "ok",
-   "count": 7,
+   "count": 8,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "gully",
@@ -126,7 +126,7 @@
    "status": "ok",
    "count": 3,
    "message": "Scartate 1 voci che non sono giornate in pista.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "promo",
@@ -135,7 +135,7 @@
    "status": "ok",
    "count": 27,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "rosso",
@@ -144,7 +144,7 @@
    "status": "ok",
    "count": 2,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "rehm",
@@ -153,7 +153,7 @@
    "status": "ok",
    "count": 25,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "speer",
@@ -162,7 +162,7 @@
    "status": "ok",
    "count": 54,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "rehm4f",
@@ -171,7 +171,7 @@
    "status": "ok",
    "count": 11,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "speer4f",
@@ -180,7 +180,7 @@
    "status": "ok",
    "count": 38,
    "message": "",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "pistard",
@@ -189,7 +189,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "vallelunga",
@@ -198,7 +198,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "cremona",
@@ -207,7 +207,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "mugello",
@@ -216,7 +216,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   }
  ],
  "events": [
@@ -431,9 +431,9 @@
    "circuit_name": "Cremona",
    "country": "IT",
    "org": "rf",
-   "price": "189 € IVA incl.",
+   "price": "159 € IVA incl.",
    "note": "",
-   "url": "https://www.racingfactory.it/prodotto/prove-libere-cremona-22-marzo-2027/",
+   "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-cremona-circuit-22-marzo-2027/",
    "avail": "ok",
    "src": "rf"
   },
@@ -670,6 +670,20 @@
    "url": "https://www.speer-racing.de/en/",
    "avail": "ok",
    "src": "speer"
+  },
+  {
+   "id": "rf-cremona-2027-05-03",
+   "start": "2027-05-03",
+   "end": "2027-05-03",
+   "circuit": "cremona",
+   "circuit_name": "Cremona",
+   "country": "IT",
+   "org": "rf",
+   "price": "189 € IVA incl.",
+   "note": "",
+   "url": "https://www.racingfactory.it/prodotto/prove-libere-moto-cremona-3-maggio-2027/",
+   "avail": "ok",
+   "src": "rf"
   },
   {
    "id": "speer-most-2027-05-07",
