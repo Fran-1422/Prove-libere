@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "orgs": {
   "rf": "Racing Factory",
   "gully": "Gully Racing",
@@ -117,7 +117,7 @@
    "status": "ok",
    "count": 8,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "gully",
@@ -126,7 +126,7 @@
    "status": "ok",
    "count": 3,
    "message": "Scartate 1 voci che non sono giornate in pista.",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "promo",
@@ -135,7 +135,7 @@
    "status": "ok",
    "count": 27,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "rosso",
@@ -144,7 +144,7 @@
    "status": "ok",
    "count": 2,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "rehm",
@@ -153,7 +153,7 @@
    "status": "ok",
    "count": 25,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "speer",
@@ -162,7 +162,7 @@
    "status": "ok",
    "count": 54,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "rehm4f",
@@ -171,7 +171,7 @@
    "status": "ok",
    "count": 11,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "speer4f",
@@ -180,7 +180,7 @@
    "status": "ok",
    "count": 38,
    "message": "",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "pistard",
@@ -189,7 +189,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "vallelunga",
@@ -198,7 +198,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "cremona",
@@ -207,7 +207,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   },
   {
    "id": "mugello",
@@ -216,7 +216,7 @@
    "status": "vuoto",
    "count": 0,
    "message": "Nessuna prova libera moto pubblicata.",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   }
  ],
  "events": [
